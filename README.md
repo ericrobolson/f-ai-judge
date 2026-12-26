@@ -10,10 +10,8 @@ the CLI accept `JEV_API_KEY` as a fallback.
 ## Use from Rust
 
 Add one of the following dependencies to your project's `Cargo.toml`. The package
-is named `f-judge` and the Rust import is `f_judge`. Git dependencies need a
-revision containing the library. Once you have a working revision, pin it
-with `rev` in place of `branch`. For local development, replace `git` and
-`branch` with `path = "../f-ai-judge"`.
+is named `f-judge` and the Rust import is `f_judge`. To pin a specific commit,
+replace `branch = "main"` with `rev = "<commit SHA>"`.
 
 ### Blocking
 
@@ -105,7 +103,7 @@ cargo run --no-default-features --features async --example async
 
 Use a recent stable Rust toolchain (edition 2024). Run `make install` to build
 and install the release binary in `~/bin`. Include that directory in your PATH.
-To install directly from GitHub once the crate is on main, run
+To install directly from GitHub, run
 `cargo install --git https://github.com/ericrobolson/f-ai-judge --locked f-judge`.
 
 These optional live checks contact the service. Inference may incur charges.
