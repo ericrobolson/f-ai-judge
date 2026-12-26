@@ -1,0 +1,8 @@
+{
+  "state": {"title":"Crashes on save","steps":["Edit","Save"]},
+  "questions": {
+    "bug": {"type":"noul","instructions":{"task":"Is this a bug?"},"criteria":{"true":"Unexpected behavior","false":"Expected behavior"}},
+    "category": {"type":"choice","instructions":"Classify the report.","criteria":{"crash":"Unexpected exit","other":null}},
+    "severity": {"type":"score","instructions":"Assess impact.","criteria":["Minor inconvenience","Workaround needed","Blocks normal use"]}
+  }
+}

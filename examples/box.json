@@ -1,0 +1,5 @@
+{
+  "state": "image-6a9cf3ff",
+  "assets": {"image-6a9cf3ff":{"type":"image","part":"photo"}},
+  "questions":{"target":{"type":"box","instructions":"Locate the largest object."}}
+}

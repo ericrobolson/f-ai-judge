@@ -1,0 +1,13 @@
+name: Rust tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        features: ["", sync, async, "sync,async", cli, "cli,async"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked --no-default-features --features "${{ matrix.features }}"

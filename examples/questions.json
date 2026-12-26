@@ -1,0 +1,4 @@
+{
+  "breaking": {"type":"noul","instructions":"Does this change break existing callers?"},
+  "risk": {"type":"score","instructions":"Assess risk.","criteria":["Cosmetic","Behavior change","Potential data loss"]}
+}
