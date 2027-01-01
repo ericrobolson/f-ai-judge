@@ -4,7 +4,7 @@ use reqwest::{
     header::{AUTHORIZATION, HeaderMap, HeaderValue},
 };
 use serde_json::{Value, json};
-use std::{env, net::IpAddr, time::Duration};
+use std::{env, time::Duration};
 
 pub struct Config {
     key: String,
@@ -35,10 +35,7 @@ impl Config {
     }
     /// Load credentials, model and endpoint from the environment, overriding F_JUDGE_TIMEOUT.
     pub fn from_env_with_timeout(timeout: Duration) -> Result<Self> {
-        let key = ["TYPESAFE_API_KEY", "JEV_API_KEY"]
-            .into_iter()
-            .filter_map(|k| env::var(k).ok())
-            .find(|s| !s.trim().is_empty())
+        let key = f_core::config::first_nonempty(&["TYPESAFE_API_KEY", "JEV_API_KEY"])
             .ok_or(Error::MissingApiKey)?;
         let mut c = Self::new(key).timeout(timeout);
         if let Ok(base) = env::var("F_JUDGE_BASE_URL") {
@@ -88,25 +85,8 @@ impl Endpoint {
         token.set_sensitive(true);
         let mut auth = HeaderMap::new();
         auth.insert(AUTHORIZATION, token);
-        let mut url = Url::parse(&c.base).map_err(|_| Error::Config("invalid base URL"))?;
-        let host = url.host_str().ok_or(Error::Config("missing host"))?;
-        let local = host == "localhost"
-            || host
-                .trim_matches(['[', ']'])
-                .parse::<IpAddr>()
-                .is_ok_and(|ip| ip.is_loopback());
-        if !(url.scheme() == "https" || (url.scheme() == "http" && local)) {
-            return Err(Error::Config("HTTPS required outside loopback"));
-        }
-        if !url.username().is_empty()
-            || url.password().is_some()
-            || url.query().is_some()
-            || url.fragment().is_some()
-        {
-            return Err(Error::Config(
-                "expected an API base URL without credentials, query or fragment",
-            ));
-        }
+        let mut url = f_core::http::api_base(&c.base).map_err(Error::Config)?;
+        let local = f_core::http::is_loopback(&url);
         let path = format!("{}/v1/", url.path().trim_end_matches('/'));
         url.set_path(&format!("{path}models"));
         let models = url.clone();

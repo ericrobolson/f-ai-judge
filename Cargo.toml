@@ -10,14 +10,15 @@ description = "Rust client and CLI for Jev System One"
 [features]
 default = ["cli"]
 cli = ["sync", "dep:clap", "dep:anyhow"]
-sync = ["dep:reqwest", "reqwest/blocking"]
-async = ["dep:reqwest", "reqwest/stream", "dep:tokio"]
+sync = ["dep:f-core", "dep:reqwest", "reqwest/blocking"]
+async = ["dep:f-core", "dep:reqwest", "reqwest/stream", "dep:tokio"]
 
 [[bin]]
 name = "f-judge"
 required-features = ["cli"]
 
 [dependencies]
+f-core = { git = "https://github.com/ericrobolson/f-core", rev = "d5a0cd4a8d71921962ae4bccd4397ab20a241acb", default-features = false, features = ["http", "config"], optional = true }
 anyhow = { version = "1", optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
 reqwest = { version = "0.12.28", optional = true, default-features = false, features = ["json", "multipart", "rustls-tls"] }

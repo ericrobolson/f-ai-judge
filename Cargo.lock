@@ -212,11 +212,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
+name = "f-core"
+version = "0.1.0"
+source = "git+https://github.com/ericrobolson/f-core?rev=d5a0cd4a8d71921962ae4bccd4397ab20a241acb#d5a0cd4a8d71921962ae4bccd4397ab20a241acb"
+dependencies = [
+ "url",
+]
+
+[[package]]
 name = "f-judge"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "f-core",
  "reqwest",
  "serde_json",
  "thiserror",
